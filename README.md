@@ -9,7 +9,8 @@ This library is especially useful for embedded systems, Android HALs, and custom
 - **Standalone Parsing**: Parses standard systemd `.hwdb` formats natively.
 - **Modalias Construction**: Automatically constructs full DMI-based `modalias` strings (e.g. for ACPI IIO devices) to match against the hardware database.
 - **Fallback Support**: Includes integration with [smbios-parser](https://github.com/brunexgeek/smbios-parser) to fallback gracefully when standard `/sys/class/dmi/id/modalias` sysfs nodes are unavailable.
-- **Flexible Pathing**: Automatically tries standard paths (`/etc/udev/hwdb.d/`, `/usr/lib/udev/hwdb.d/`), and explicitly supports an Android property override (`persist.vendor.sensor.hwdb_path`).
+- **Flexible Pathing**: Automatically tries `/vendor/etc/60-sensor.hwdb` on Android (with `persist.vendor.sensor.hwdb_path` property override), and standard Linux paths (`/etc/udev/hwdb.d/`, `/usr/lib/udev/hwdb.d/`).
+- **Label-Aware Matching**: Supports both `sensor:modalias:...` and labeled `sensor:<label>:modalias:...` lookup keys (e.g. `accel-base` / `accel-display`) matching systemd's `60-sensor.rules`.
 - **C API**: Provides a pure C API (`extern "C"`) to effortlessly integrate into existing C-based HALs and drivers.
 
 ## Usage

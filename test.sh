@@ -23,4 +23,4 @@ cmake ..
 make
 
 echo "Running test_hwdb..."
-./test_hwdb
+./test_hwdb "$@"

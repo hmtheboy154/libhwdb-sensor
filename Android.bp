@@ -26,6 +26,5 @@ cc_library_static {
     static_libs: ["libsmbios_parser"],
     cppflags: [
         "-std=c++14",
-        "-fexceptions",
     ],
 }
